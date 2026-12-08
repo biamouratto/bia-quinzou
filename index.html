@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Party da Bia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Layout: página inteira em azul de piscina. Uma faixa fina de mosaico no topo, título 3D em destaque (única explosão de cor), data e dress code, contagem, aviso e três botões com painéis brancos. Cores vivas só como detalhe. Visual único e vivo de propósito: igual nos temas claro e escuro. */
+:root {
+  --navy: #0a2a66;
+  --ink: #04163f;
+  --blue: #0b6fe0;
+  --blue2: #1596e6;
+  --aqua: #35c8f0;
+  --sky: #e8f4ff;
+  --steel: #355ca3;
+  --orange: #ff7a1f;
+  --pink: #ff4f9a;
+  --yellow: #ffd426;
+  --white: #ffffff;
+  --display: "Bagel Fat One", "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 70% 28% at 18% 10%, rgba(255,255,255,.18), transparent 62%),
+    radial-gradient(ellipse 60% 22% at 92% 42%, rgba(255,255,255,.12), transparent 62%),
+    linear-gradient(180deg, var(--blue) 0%, var(--blue2) 55%, var(--blue) 100%),
+    var(--blue);
+  color: var(--navy);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Faixa de mosaico */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  height: 60px;
+  overflow: hidden;
+}
+.mt { aspect-ratio: 1 / 1; min-width: 0; }
+.mt svg { display: block; width: 100%; height: 100%; padding: 10%; }
+.t-stripes { background: repeating-linear-gradient(90deg, var(--a) 0 8px, var(--b) 8px 16px); }
+.t-check { background: conic-gradient(var(--a) 25%, var(--b) 0 50%, var(--a) 0 75%, var(--b) 0) 0 0 / 28px 28px; }
+.t-burst { background: repeating-conic-gradient(var(--a) 0 10deg, var(--b) 0 20deg); }
+.t-dots { background: radial-gradient(var(--a) 28%, transparent 30%) 0 0 / 14px 14px, var(--b); }
+
+/* Hero */
+.hero { padding-block: 1.8rem 1.6rem; text-align: center; }
+.brand { position: relative; max-width: 380px; margin: 0 auto; }
+.logo { display: block; width: 100%; height: auto; overflow: visible; }
+.logo-sub { display: block; width: min(100%, 360px); height: auto; margin: -.4rem auto 0; overflow: visible; }
+.age {
+  position: absolute;
+  top: -4px;
+  right: -1%;
+  display: grid;
+  place-items: center;
+  width: 4.7rem;
+  height: 4.7rem;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--navy);
+  box-shadow: 0 4px 0 #c99a00;
+  font-family: var(--display);
+  font-size: 1.55rem;
+  line-height: .9;
+  transform: rotate(10deg);
+}
+.age small { display: block; font-size: .85rem; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 1.1rem 0 1.5rem; }
+.chip {
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .98rem;
+  color: var(--navy);
+}
+.chip-date { background: var(--white); }
+.chip-dress { background: var(--yellow); }
+
+/* Contagem regressiva */
+.count {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .65rem;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.cd {
+  min-width: 0;
+  padding: .7rem .2rem .55rem;
+  background: var(--white);
+  color: var(--navy);
+  border-bottom: 5px solid var(--c);
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(4, 22, 63, .25);
+  text-align: center;
+}
+.cd:nth-child(1) { --c: var(--orange); }
+.cd:nth-child(2) { --c: var(--pink); }
+.cd:nth-child(3) { --c: var(--yellow); }
+.cd:nth-child(4) { --c: var(--aqua); }
+.num {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 8.5vw, 2.7rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.lbl {
+  display: block;
+  margin-top: .1rem;
+  color: var(--steel);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.count-done {
+  display: inline-block;
+  margin: 0;
+  padding: .5rem 1.4rem;
+  background: var(--yellow);
+  color: var(--navy);
+  border-radius: 18px;
+  font-family: var(--display);
+  font-size: 1.9rem;
+}
+
+/* Conteúdo */
+.content { padding-block: .6rem 1.6rem; }
+.free {
+  margin: 0 0 1.6rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--yellow);
+  color: var(--navy);
+  border-radius: 18px;
+  box-shadow: 0 6px 0 #c99a00;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: center;
+}
+.free strong {
+  display: block;
+  margin-bottom: .1rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+
+/* Botões e painéis */
+.menu { display: grid; gap: 1.25rem; }
+.btn {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: 100%;
+  min-height: 3.8rem;
+  padding: .8rem 1.15rem;
+  border: 0;
+  border-radius: 18px;
+  color: var(--navy);
+  font: 800 1.12rem/1.2 var(--body);
+  text-align: left;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(3px); }
+.btn svg { flex: none; width: 1.7rem; height: 1.7rem; }
+.btn .chev { margin-left: auto; width: 1.15rem; height: 1.15rem; transition: transform .2s; }
+.btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.btn-light { background: var(--white); box-shadow: 0 5px 0 #8fbdee; }
+.btn-light:active { box-shadow: 0 2px 0 #8fbdee; }
+.btn-orange { background: var(--orange); box-shadow: 0 5px 0 #b8510f; }
+.btn-orange:active { box-shadow: 0 2px 0 #b8510f; }
+.ico-pink { color: #e0287a; }
+.ico-orange { color: #e56a10; }
+.btn:focus-visible, .link-btn:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+.panel {
+  margin-top: 1rem;
+  padding: 1.3rem 1.25rem 1.4rem;
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(4, 22, 63, .3);
+}
+.panel h2 {
+  margin: 0 0 .5rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+.panel h3 {
+  margin: 1.5rem 0 .6rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+.panel p { margin: 0 0 .8rem; }
+.lead { font-weight: 700; }
+.link-btn {
+  display: inline-block;
+  padding: .7rem 1.3rem;
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #084aa0;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Presentes */
+.gifts { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+.gifts li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem .95rem;
+  background: var(--sky);
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1.08rem;
+}
+.gifts li::before {
+  content: "";
+  flex: none;
+  width: .85rem;
+  height: .85rem;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.gifts li:nth-child(2)::before { background: var(--pink); }
+.gifts li:nth-child(3)::before { background: var(--yellow); }
+.gifts li:nth-child(4)::before { background: var(--aqua); }
+
+/* Formulário */
+.field { display: grid; gap: .3rem; margin-bottom: 1rem; }
+.field label { font-weight: 800; }
+.hint { font-weight: 600; color: var(--steel); }
+input[type="text"], textarea {
+  width: 100%;
+  padding: .75rem .9rem;
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid #b4d3f3;
+  border-radius: 14px;
+  font: 600 16px/1.4 var(--body);
+}
+textarea { resize: vertical; min-height: 6.5rem; }
+input[type="text"]:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; border-color: var(--orange); }
+.submit { justify-content: center; text-align: center; }
+.submit[disabled] { opacity: .65; cursor: progress; }
+.status { min-height: 1.4em; margin: .7rem 0 0; font-weight: 800; }
+.status.err { color: #b3123f; }
+.mine {
+  margin: 0 0 1rem;
+  padding: .8rem 1rem;
+  background: #dff7e6;
+  border-radius: 14px;
+  font-weight: 800;
+}
+.mine button {
+  margin-top: .4rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--navy);
+  font: 800 .95rem var(--body);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.mine button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* Lista de confirmados */
+.head-row { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.head-row h3 { margin: 1.5rem 0 .6rem; }
+.count-pill {
+  padding: .15rem .75rem;
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .9rem;
+}
+.guests { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.guests li {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .3rem .85rem .3rem .65rem;
+  background: var(--sky);
+  border-radius: 999px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.guests li::before {
+  content: "";
+  flex: none;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.guests li:nth-child(4n+2)::before { background: var(--pink); }
+.guests li:nth-child(4n+3)::before { background: var(--yellow); }
+.guests li:nth-child(4n+4)::before { background: var(--aqua); }
+.guests .tag {
+  padding: 0 .5rem;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.empty, .list-status { margin: .3rem 0 0; font-weight: 600; }
+.notes { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+.notes li { padding: .75rem .95rem; background: var(--sky); border-radius: 14px; overflow-wrap: anywhere; }
+.notes b { display: block; }
+
+footer {
+  padding-block: 1rem calc(1.6rem + env(safe-area-inset-bottom, 0px));
+  color: var(--white);
+  text-align: center;
+  font-weight: 800;
+  font-size: .9rem;
+  letter-spacing: .06em;
+}
+.link-btn { cursor: pointer; }
+button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
+.link-btn.alt { background: var(--sky); color: var(--navy); box-shadow: 0 4px 0 #8fbdee; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: .2rem 0 .4rem; }
+.msg { margin: 0 0 .8rem; padding: .8rem 1rem; background: var(--sky); border-radius: 14px; font-weight: 700; }
+.copy-status { min-height: 1.4em; margin: .2rem 0 0; font-weight: 800; }
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="m-sun" viewBox="0 0 64 64">
+      <path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6" fill="none" stroke="#04163f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="13" fill="currentColor" stroke="#04163f" stroke-width="3"/>
+    </symbol>
+    <symbol id="m-palm" viewBox="0 0 64 64">
+      <path d="M32 26 Q37 44 30 60" fill="none" stroke="#04163f" stroke-width="5" stroke-linecap="round"/>
+      <g fill="currentColor" stroke="#04163f" stroke-width="2.5">
+        <ellipse cx="32" cy="13" rx="5" ry="12" transform="rotate(-72 32 26)"/>
+        <ellipse cx="32" cy="13" rx="5" ry="12" transform="rotate(-36 32 26)"/>
+        <ellipse cx="32" cy="13" rx="5" ry="12"/>
+        <ellipse cx="32" cy="13" rx="5" ry="12" transform="rotate(36 32 26)"/>
+        <ellipse cx="32" cy="13" rx="5" ry="12" transform="rotate(72 32 26)"/>
+      </g>
+    </symbol>
+    <symbol id="m-heart" viewBox="0 0 64 64">
+      <path d="M32 54C8 36 10 14 24 14c5 0 8 4 8 6 0-2 3-6 8-6 14 0 16 22-8 40z" fill="currentColor" stroke="#04163f" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="m-cocktail" viewBox="0 0 64 64">
+      <path d="M40 4 34 26" fill="none" stroke="#04163f" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M12 16H52L32 40Z" fill="currentColor" stroke="#04163f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 40V55M21 57H43" fill="none" stroke="#04163f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="51" cy="16" r="7" fill="#ffffff" stroke="#04163f" stroke-width="3"/>
+    </symbol>
+    <symbol id="m-ring" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="22" fill="currentColor"/>
+      <circle cx="32" cy="32" r="15.5" fill="none" stroke="#ffffff" stroke-width="12" stroke-dasharray="12.2 12.2"/>
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#04163f" stroke-width="3"/>
+      <circle cx="32" cy="32" r="9" fill="none" stroke="#04163f" stroke-width="3"/>
+    </symbol>
+    <symbol id="m-star" viewBox="0 0 64 64">
+      <path d="M32 6 39 24 58 25 43 37 48 56 32 45 16 56 21 37 6 25 25 24Z" fill="currentColor" stroke="#04163f" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="m-wave" viewBox="0 0 64 64">
+      <g fill="none" stroke-linecap="round">
+        <path d="M4 18q7-9 14 0t14 0 14 0 14 0M4 34q7-9 14 0t14 0 14 0 14 0M4 50q7-9 14 0t14 0 14 0 14 0" stroke="#04163f" stroke-width="9"/>
+        <path d="M4 18q7-9 14 0t14 0 14 0 14 0M4 34q7-9 14 0t14 0 14 0 14 0M4 50q7-9 14 0t14 0 14 0 14 0" stroke="currentColor" stroke-width="4.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="strip" id="strip" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="sr">Pool Party da Bia, 15 anos</h1>
+
+    <div class="brand" aria-hidden="true">
+      <svg class="logo" viewBox="0 0 420 190" focusable="false">
+        <defs>
+          <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe45c"/>
+            <stop offset="1" stop-color="#ff8a1f"/>
+          </linearGradient>
+          <text id="t-bia" x="205" y="152" text-anchor="middle" font-size="175" font-family="'Bagel Fat One','Lilita One','Arial Rounded MT Bold',sans-serif">Bia</text>
+        </defs>
+        <g transform="rotate(-4 210 100)">
+          <g fill="#04163f" stroke="#04163f" stroke-width="9" stroke-linejoin="round">
+            <use href="#t-bia" x="4.8" y="16"/><use href="#t-bia" x="4.2" y="14"/><use href="#t-bia" x="3.6" y="12"/>
+            <use href="#t-bia" x="3" y="10"/><use href="#t-bia" x="2.4" y="8"/><use href="#t-bia" x="1.8" y="6"/>
+            <use href="#t-bia" x="1.2" y="4"/><use href="#t-bia" x="0.6" y="2"/><use href="#t-bia"/>
+          </g>
+          <g fill="#0a4fc2">
+            <use href="#t-bia" x="4.8" y="16"/><use href="#t-bia" x="4.2" y="14"/><use href="#t-bia" x="3.6" y="12"/>
+            <use href="#t-bia" x="3" y="10"/><use href="#t-bia" x="2.4" y="8"/><use href="#t-bia" x="1.8" y="6"/>
+            <use href="#t-bia" x="1.2" y="4"/><use href="#t-bia" x="0.6" y="2"/>
+          </g>
+          <use href="#t-bia" fill="url(#face)" stroke="#04163f" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>
+        </g>
+      </svg>
+      <div class="age"><span>15<small>anos</small></span></div>
+    </div>
+
+    <svg class="logo-sub" viewBox="0 0 460 108" aria-hidden="true" focusable="false">
+      <defs>
+        <text id="t-pool" x="228" y="74" text-anchor="middle" font-size="72" font-family="'Bagel Fat One','Lilita One','Arial Rounded MT Bold',sans-serif">Pool Party</text>
+      </defs>
+      <g transform="rotate(2 230 54)">
+        <g fill="#04163f" stroke="#04163f" stroke-width="8" stroke-linejoin="round">
+          <use href="#t-pool" x="2.4" y="8"/><use href="#t-pool" x="1.8" y="6"/><use href="#t-pool" x="1.2" y="4"/>
+          <use href="#t-pool" x="0.6" y="2"/><use href="#t-pool"/>
+        </g>
+        <g fill="#0a4fc2">
+          <use href="#t-pool" x="2.4" y="8"/><use href="#t-pool" x="1.8" y="6"/><use href="#t-pool" x="1.2" y="4"/>
+          <use href="#t-pool" x="0.6" y="2"/>
+        </g>
+        <use href="#t-pool" fill="#ffffff" stroke="#04163f" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+      </g>
+    </svg>
+
+    <div class="chips">
+      <span class="chip chip-date">10 de abril de 2027</span>
+      <span class="chip chip-dress">Dress code: Verão</span>
+    </div>
+
+    <ul class="count" id="count" role="timer" aria-label="Contagem regressiva para 10 de abril de 2027">
+      <li class="cd"><span class="num" id="c-d">--</span><span class="lbl">dias</span></li>
+      <li class="cd"><span class="num" id="c-h">--</span><span class="lbl">horas</span></li>
+      <li class="cd"><span class="num" id="c-m">--</span><span class="lbl">min</span></li>
+      <li class="cd"><span class="num" id="c-s">--</span><span class="lbl">seg</span></li>
+    </ul>
+    <p class="count-done" id="count-done" hidden></p>
+  </div>
+</header>
+
+<main class="content">
+  <div class="wrap">
+    <p class="free"><strong>Convidado não paga!</strong> Todos os convidados estão com entrada garantida.</p>
+
+    <nav class="menu" aria-label="Informações da festa">
+      <div class="item">
+        <button class="btn btn-light" type="button" data-panel="local" aria-expanded="false" aria-controls="panel-local">
+          <svg class="ico-pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Localização
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <section class="panel" id="panel-local" aria-label="Localização" hidden>
+          <h2>Splash Eco Park</h2>
+          <p class="lead">10 de abril de 2027</p>
+          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Splash%20Eco%20Park" target="_blank" rel="noopener">Abrir no mapa</a>
+        </section>
+      </div>
+
+      <div class="item">
+        <button class="btn btn-light" type="button" data-panel="presentes" aria-expanded="false" aria-controls="panel-presentes">
+          <svg class="ico-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg>
+          Sugestão de presentes
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <section class="panel" id="panel-presentes" aria-label="Sugestão de presentes" hidden>
+          <h2>Presentes</h2>
+          <p class="lead">Não se preocupe. Qualquer presente é bem-vindo, mas caso não tenha ideia do que dar, segue a lista:</p>
+          <ul class="gifts">
+            <li>Maquiagens</li>
+            <li>Produtos de cabelo</li>
+            <li>Hidratantes</li>
+            <li>Você que sabe!</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="item">
+        <button class="btn btn-orange" type="button" data-panel="confirmar" aria-expanded="false" aria-controls="panel-confirmar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-7"/></svg>
+          Confirmar presença
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <section class="panel" id="panel-confirmar" aria-label="Confirmação de presença" hidden>
+          <h2>Você vai?</h2>
+          <p class="lead">Confirme sua presença mandando uma mensagem para a Bia no Instagram: <strong>@biamouratto</strong></p>
+          <div class="actions">
+            <a class="link-btn" href="https://ig.me/m/biamouratto" target="_blank" rel="noopener">Abrir o Instagram da Bia</a>
+          </div>
+
+          <h3>Mensagem pronta</h3>
+          <p class="msg" id="msg-text">Oi Bia! Confirmo minha presença na sua Pool Party, dia 10/04. Meu nome é </p>
+          <div class="actions">
+            <button class="link-btn alt" type="button" id="copy-btn">Copiar mensagem</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+
+          <div class="head-row">
+            <h3>Quem já confirmou</h3>
+            <span class="count-pill" id="guest-count">0 confirmados</span>
+          </div>
+          <ul class="guests" id="guest-list"></ul>
+          <p class="empty" id="guest-empty" hidden>A lista de quem vai aparece aqui assim que as confirmações chegarem.</p>
+        </section>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Bia · 15 anos · Pool Party · 10/04/2027</div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Faixa de mosaico (poucas cores, azul dominante) ---------- */
+  function fillMosaic(el, count, seed) {
+    var BG = ["#0b6fe0", "#35c8f0", "#ffffff", "#1596e6", "#0a2a66", "#35c8f0", "#0b6fe0"];
+    var AC = ["#ffd426", "#ff7a1f", "#ff4f9a", "#ffffff", "#35c8f0"];
+    var P = ["stripes", "check", "burst", "dots"];
+    var M = ["sun", "palm", "heart", "cocktail", "ring", "star", "wave"];
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function pick(list) { return list[Math.floor(rnd() * list.length)]; }
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) {
+      var t = document.createElement("div");
+      var bg = pick(BG), ac = pick(AC);
+      while (ac === bg) { ac = pick(AC); }
+      var r = rnd();
+      if (r < 0.45) {
+        t.className = "mt";
+        t.style.background = bg;
+        t.style.color = ac;
+        t.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><use href="#m-' + pick(M) + '"/></svg>';
+      } else if (r < 0.8) {
+        var b2 = pick(BG);
+        while (b2 === bg) { b2 = pick(BG); }
+        t.className = "mt t-" + pick(P);
+        t.style.setProperty("--a", bg);
+        t.style.setProperty("--b", b2);
+      } else {
+        t.className = "mt";
+        t.style.background = bg;
+      }
+      frag.appendChild(t);
+    }
+    el.appendChild(frag);
+  }
+  fillMosaic($("strip"), 40, 11);
+
+  /* ---------- Contagem regressiva ---------- */
+  var target = new Date("2027-04-10T00:00:00-03:00").getTime();
+  var cd = { d: $("c-d"), h: $("c-h"), m: $("c-m"), s: $("c-s") };
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      $("count").hidden = true;
+      var done = $("count-done");
+      done.hidden = false;
+      done.textContent = Date.now() < target + 864e5 ? "A festa é hoje!" : "A festa já aconteceu. Obrigada a todo mundo!";
+      return false;
+    }
+    var s = Math.floor(diff / 1000);
+    cd.d.textContent = Math.floor(s / 86400);
+    cd.h.textContent = pad(Math.floor((s % 86400) / 3600));
+    cd.m.textContent = pad(Math.floor((s % 3600) / 60));
+    cd.s.textContent = pad(s % 60);
+    return true;
+  }
+  if (tick()) {
+    var iv = setInterval(function () { if (!tick()) clearInterval(iv); }, 1000);
+  }
+
+  /* ---------- Botões e painéis ---------- */
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-panel]"));
+  function setPanel(name) {
+    btns.forEach(function (b) {
+      var on = b.getAttribute("data-panel") === name;
+      b.setAttribute("aria-expanded", on ? "true" : "false");
+      $("panel-" + b.getAttribute("data-panel")).hidden = !on;
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var wasOpen = b.getAttribute("aria-expanded") === "true";
+      var name = b.getAttribute("data-panel");
+      setPanel(wasOpen ? null : name);
+      if (!wasOpen) {
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        $("panel-" + name).scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    });
+  });
+
+  /* ---------- Lista de convidados (preenchida à mão) ---------- */
+  // Para atualizar a lista, escreva os nomes aqui, entre aspas e separados por vírgula.
+  // Exemplo: var GUESTS = ["Ana Souza", "Maria Lima"];
+  var GUESTS = [];
+
+  (function renderGuests() {
+    var ul = $("guest-list");
+    ul.textContent = "";
+    $("guest-count").textContent = GUESTS.length === 1 ? "1 confirmado" : GUESTS.length + " confirmados";
+    $("guest-empty").hidden = GUESTS.length > 0;
+    GUESTS.forEach(function (n) {
+      var li = document.createElement("li");
+      li.textContent = n;
+      ul.appendChild(li);
+    });
+  })();
+
+  /* ---------- Copiar a mensagem de confirmação ---------- */
+  var msgEl = $("msg-text"), copyStatus = $("copy-status");
+  function selectMsg() {
+    var r = document.createRange();
+    r.selectNodeContents(msgEl);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+  $("copy-btn").addEventListener("click", function () {
+    var text = msgEl.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        copyStatus.textContent = "Mensagem copiada! Agora é só colar no Instagram e escrever seu nome.";
+      }, function () {
+        selectMsg();
+        copyStatus.textContent = "Não consegui copiar sozinho. O texto está marcado: toque nele e escolha Copiar.";
+      });
+    } else {
+      selectMsg();
+      copyStatus.textContent = "Não consegui copiar sozinho. O texto está marcado: toque nele e escolha Copiar.";
+    }
+  });
+})();
+</script>
+</body>
+</html>

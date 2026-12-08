@@ -94,6 +94,7 @@ body {
 }
 .chip-date { background: var(--white); }
 .chip-dress { background: var(--yellow); }
+.chip-time { background: var(--aqua); }
 
 /* Contagem regressiva */
 .count {
@@ -194,6 +195,7 @@ body {
 .btn-orange:active { box-shadow: 0 2px 0 #b8510f; }
 .ico-pink { color: #e0287a; }
 .ico-orange { color: #e56a10; }
+.ico-aqua { color: #0b8fc2; }
 .btn:focus-visible, .link-btn:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
 .panel {
   margin-top: 1rem;
@@ -354,6 +356,13 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: .2rem 0 .4rem; }
 .msg { margin: 0 0 .8rem; padding: .8rem 1rem; background: var(--sky); border-radius: 14px; font-weight: 700; }
 .copy-status { min-height: 1.4em; margin: .2rem 0 0; font-weight: 800; }
+.notices { margin: 0 0 .9rem; padding: 0; list-style: none; display: grid; gap: .6rem; counter-reset: aviso; }
+.notices li { counter-increment: aviso; display: flex; gap: .8rem; align-items: flex-start; padding: .75rem .95rem; background: var(--sky); border-radius: 14px; font-weight: 700; }
+.notices li::before { content: counter(aviso); flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--orange); color: var(--navy); font-family: var(--display); font-size: 1rem; line-height: 1; }
+.notices li:nth-child(2)::before { background: var(--pink); }
+.notices li:nth-child(3)::before { background: var(--yellow); }
+.closing { margin: 0; font-family: var(--display); font-size: 1.3rem; line-height: 1.25; }
+.link-btn.wpp { background: #1fb856; color: #04163f; box-shadow: 0 4px 0 #14803c; }
 </style>
 
 </head>
@@ -452,6 +461,7 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
 
     <div class="chips">
       <span class="chip chip-date">10 de abril de 2027</span>
+      <span class="chip chip-time">Das 9h às 15h</span>
       <span class="chip chip-dress">Dress code: Verão</span>
     </div>
 
@@ -478,7 +488,7 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
         </button>
         <section class="panel" id="panel-local" aria-label="Localização" hidden>
           <h2>Splash Eco Park</h2>
-          <p class="lead">10 de abril de 2027</p>
+          <p class="lead">10 de abril de 2027, das 9h às 15h</p>
           <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Splash%20Eco%20Park" target="_blank" rel="noopener">Abrir no mapa</a>
         </section>
       </div>
@@ -502,6 +512,23 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
       </div>
 
       <div class="item">
+        <button class="btn btn-light" type="button" data-panel="avisos" aria-expanded="false" aria-controls="panel-avisos">
+          <svg class="ico-aqua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          Avisos
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <section class="panel" id="panel-avisos" aria-label="Avisos" hidden>
+          <h2>Avisos</h2>
+          <ol class="notices">
+            <li>Leve seu presente e divirta-se</li>
+            <li>Nada de atrasos. Cada segundo irá valer para colecionar momentos.</li>
+            <li>Aproveite cada momento, tire fotos, crie histórias e curta a comemoração</li>
+          </ol>
+          <p class="closing">Guarde essas informações e venha aproveitar cada momento!</p>
+        </section>
+      </div>
+
+      <div class="item">
         <button class="btn btn-orange" type="button" data-panel="confirmar" aria-expanded="false" aria-controls="panel-confirmar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-7"/></svg>
           Confirmar presença
@@ -509,13 +536,14 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
         </button>
         <section class="panel" id="panel-confirmar" aria-label="Confirmação de presença" hidden>
           <h2>Você vai?</h2>
-          <p class="lead">Confirme sua presença mandando uma mensagem para a Bia no Instagram: <strong>@biamouratto</strong></p>
+          <p class="lead">Confirme sua presença mandando uma mensagem para a Bia no WhatsApp ou no Instagram (<strong>@biamouratto</strong>).</p>
           <div class="actions">
-            <a class="link-btn" href="https://ig.me/m/biamouratto" target="_blank" rel="noopener">Abrir o Instagram da Bia</a>
+            <a class="link-btn wpp" href="https://wa.me/5581984524170?text=Oi%20Bia%21%20Confirmo%20minha%20presen%C3%A7a%20na%20sua%20Pool%20Party%2C%20dia%2010/04.%20Meu%20nome%20%C3%A9%20" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+            <a class="link-btn alt" href="https://ig.me/m/biamouratto" target="_blank" rel="noopener">Abrir o Instagram da Bia</a>
           </div>
 
           <h3>Mensagem pronta</h3>
-          <p class="msg" id="msg-text">Oi Bia! Confirmo minha presença na sua Pool Party, dia 10/04. Meu nome é </p>
+          <p class="msg" id="msg-text">Oii Bia, confirmo minha presença na sua Pool Party, dia 10/04. </p>
           <div class="actions">
             <button class="link-btn alt" type="button" id="copy-btn">Copiar mensagem</button>
           </div>
@@ -523,10 +551,10 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
 
           <div class="head-row">
             <h3>Quem já confirmou</h3>
-            <span class="count-pill" id="guest-count">0 confirmados</span>
+            <span class="count-pill" id="guest-count">6 confirmados</span>
           </div>
           <ul class="guests" id="guest-list"></ul>
-          <p class="empty" id="guest-empty" hidden>A lista de quem vai aparece aqui assim que as confirmações chegarem.</p>
+          <p class="empty" id="guest-empty" hidden>A lista de quem vai irá aparecer aqui assim que as confirmações chegarem.</p>
         </section>
       </div>
     </nav>
@@ -577,7 +605,8 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
   fillMosaic($("strip"), 40, 11);
 
   /* ---------- Contagem regressiva ---------- */
-  var target = new Date("2027-04-10T00:00:00-03:00").getTime();
+  var target = new Date("2027-04-10T09:00:00-03:00").getTime();
+  var endTime = new Date("2027-04-10T15:00:00-03:00").getTime();
   var cd = { d: $("c-d"), h: $("c-h"), m: $("c-m"), s: $("c-s") };
   function pad(n) { return String(n).padStart(2, "0"); }
   function tick() {
@@ -586,7 +615,7 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
       $("count").hidden = true;
       var done = $("count-done");
       done.hidden = false;
-      done.textContent = Date.now() < target + 864e5 ? "A festa é hoje!" : "A festa já aconteceu. Obrigada a todo mundo!";
+      done.textContent = Date.now() < endTime ? "A festa começou!" : "A festa já aconteceu. Obrigada a todo mundo!";
       return false;
     }
     var s = Math.floor(diff / 1000);
@@ -651,7 +680,7 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
     var text = msgEl.textContent;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        copyStatus.textContent = "Mensagem copiada! Agora é só colar no Instagram e escrever seu nome.";
+        copyStatus.textContent = "Mensagem copiada! Agora é só colar na conversa e escrever seu nome.";
       }, function () {
         selectMsg();
         copyStatus.textContent = "Não consegui copiar sozinho. O texto está marcado: toque nele e escolha Copiar.";

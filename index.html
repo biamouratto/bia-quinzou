@@ -649,12 +649,12 @@ button.link-btn { border: 0; font: 800 1rem/1.2 var(--body); }
   /* ---------- Lista de convidados (preenchida à mão) ---------- */
   // Para atualizar a lista, escreva os nomes aqui, entre aspas e separados por vírgula.
   // Exemplo: var GUESTS = ["Ana Souza", "Maria Lima"];
-  var GUESTS = ["Mikaele"];
+  var GUESTS = ["Mikaele", "Jenyffer"];
 
   (function renderGuests() {
     var ul = $("guest-list");
     ul.textContent = "";
-    $("guest-count").textContent = GUESTS.length === 1 ? "1 confirmado" : GUESTS.length + " confirmados";
+    $("guest-count").textContent = GUESTS.length === 1 ? "2 confirmados" : GUESTS.length + " confirmados";
     $("guest-empty").hidden = GUESTS.length > 0;
     GUESTS.forEach(function (n) {
       var li = document.createElement("li");
